@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lỗi Hệ Thống!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .error-container {
+            background-color: #fff;
+            padding: 3rem;
+            border-radius: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 90%;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+        }
+        .birthday-container {
+            background: linear-gradient(to bottom, #fde68a, #f9a8d4);
+            padding: 3rem;
+            border-radius: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            text-align: center;
+            display: none; /* Bắt đầu ẩn */
+            animation: fadeIn 1s ease-in-out;
+        }
+        .birthday-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: pulse 1.5s infinite;
+        }
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            display: none;
+        }
+        .confetti {
+            position: absolute;
+            background-color: #f9a8d4;
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0);
+            animation: fall 3s forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Giao diện lỗi hệ thống -->
+    <div id="errorPage" class="error-container">
+        <div class="text-6xl text-red-500 mb-6 animate-spin">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-16 h-16 mx-auto">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.021 3.373 1.865 3.373h14.47c1.845 0 2.731-1.873 1.865-3.373L13.142 3.376a1.875 1.875 0 00-3.284 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-bold text-red-600 mb-4">Lỗi Hệ Thống Nghiêm Trọng</h1>
+        <p class="text-gray-600 mb-8">
+            Trang web không thể tải do lỗi không xác định (Mã lỗi: HOANG_ANH_YEU_PHUONG_963). <br> Vui lòng bấm vào nút dưới đây để khắc phục sự cố.
+        </p>
+        <button id="fixButton" class="bg-gradient-to-r from-gray-400 to-gray-600 text-white font-bold py-3 px-8 rounded-full shadow-lg hover:from-gray-500 hover:to-gray-700 transition-all duration-300">
+            Khắc phục sự cố ngay
+        </button>
+    </div>
+
+    <!-- Giao diện sinh nhật bất ngờ -->
+    <div id="birthdayPage" class="birthday-container">
+        <h1 class="birthday-title mb-4">Chúc Mừng Sinh Nhật, Thu Phương!</h1>
+        <p class="text-2xl text-pink-600 font-bold mb-4">
+            Đã bị lừa rồi nha! 🥰
+        </p>
+        <p class="text-lg text-gray-700 mb-6">
+            Lỗi nghiêm trọng nhất chính là Hoàng Anh quá yêu Thu Phương đó!
+        </p>
+        <img src="https://media.giphy.com/media/l4jS0v30zLzXhX2W0/giphy.gif" alt="Ảnh troll" class="rounded-xl mx-auto my-4 shadow-md">
+        <p class="text-xl font-semibold mt-6 text-gray-800">
+            Chúc cô bé của Hoàng Anh luôn xinh đẹp, vui vẻ và hạnh phúc nhé! ❤️
+        </p>
+    </div>
+    
+    <!-- Hiệu ứng confetti -->
+    <div id="confetti-container" class="confetti-container"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const fixButton = document.getElementById('fixButton');
+            const errorPage = document.getElementById('errorPage');
+            const birthdayPage = document.getElementById('birthdayPage');
+            const confettiContainer = document.getElementById('confetti-container');
+
+            fixButton.addEventListener('click', () => {
+                // Ẩn trang lỗi và hiển thị trang sinh nhật
+                errorPage.style.display = 'none';
+                birthdayPage.style.display = 'block';
+
+                // Bắt đầu hiệu ứng confetti
+                confettiContainer.style.display = 'block';
+                for (let i = 0; i < 50; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    confetti.style.left = `${Math.random() * 100}vw`;
+                    confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+                    confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 75%)`;
+                    confetti.style.width = confetti.style.height = `${Math.random() * 12 + 8}px`;
+                    confettiContainer.appendChild(confetti);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
